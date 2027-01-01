@@ -1,7 +1,0 @@
-from LinFrame import LinFrame
-
-
-l = [1, 2, 3]
-d = {1:2, 2:3}
-lf = LinFrame(d)
-
