@@ -29,6 +29,7 @@ class LinFrame:
             raise TypeError("LinFrame takes in only list[int | float] or dict[int | float, int] as data argument")
 
         self.size = sum(self.freq[i] for i in self.freq)
+        self.sorted_freq = dict(sorted(self.freq.items(), key=lambda x: x[0]))
 
     def sum(self) -> int | float:
         total = 0
@@ -93,7 +94,7 @@ class LinFrame:
         thr = self.size//2
         cum_sum = 0
         med = 0
-        for i in self.freq:
+        for i in self.sorted_freq:
             if thr == cum_sum and self.size%2==0:
                 med = (med + i)/2
                 break
@@ -107,7 +108,7 @@ class LinFrame:
         return med
 
 def main():
-    testdata = [1, 2, 3, 4, 5]
+    testdata = [5,4, 6, 3, 2, 1]
     lf1 = LinFrame(testdata)
     print("frequencies:", lf1.frequencies())
     print("sum:", lf1.sum())
@@ -117,7 +118,7 @@ def main():
     print("mean:", round(lf1.mean(), 4))
     print("mode: ", lf1.mode(), " modefreq:", lf1.modefreq())
     print("number of occurrences of 2:", lf1.reps(2))
-    print("variance:", round(lf1.var(), 4), "variance:", round(lf1.std_dev(), 4))
+    print("variance:", round(lf1.var(), 4), "standard deviation:", round(lf1.std_dev(), 4))
     print("median:", lf1.median())
 
 
