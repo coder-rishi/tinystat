@@ -1,3 +1,6 @@
+from __future__ import annotations
+import math
+
 class LinFrame:
     def __init__(self, iterable: list[int | float] | dict[int | float, int]) -> None:
         if isinstance(iterable, dict):
@@ -68,16 +71,54 @@ class LinFrame:
     def __str__(self):
         return str(self.freq)
 
+    def translate(self, x: int | float) -> LinFrame: # shifts rights by x
+        new_freq = {i+x: self.freq[i] for i in self.freq}
+        return LinFrame(new_freq)
+
+    # Real Statistics now
+    def range(self) -> int | float:
+        return self.max() - self.min()
+
+    def norm(self) -> float: # REMINDER: norm**2 is the sum of square of elements
+        return sum(i*i*self.freq[i] for i in self.freq)**0.5
+
+    def var(self) -> float:
+        centered = self.translate(-self.mean())
+        return centered.norm()**2/centered.size
+
+    def std_dev(self) -> int | float:
+        return math.sqrt(self.var())
+
+    def median(self) -> int | float:
+        thr = self.size//2
+        cum_sum = 0
+        med = 0
+        for i in self.freq:
+            if thr == cum_sum and self.size%2==0:
+                med = (med + i)/2
+                break
+            cum_sum += self.freq[i]
+            if (thr<cum_sum):
+                med = i
+                break
+            elif cum_sum==thr:
+                med = i
+
+        return med
 
 def main():
-    testdata = [-1, 1, 2, 2, 5, 5, 5, 4, 3.14, 33/5]
+    testdata = [1, 2, 3, 4, 5]
     lf1 = LinFrame(testdata)
     print("frequencies:", lf1.frequencies())
     print("sum:", lf1.sum())
     print("max:", lf1.max())
     print("min:", lf1.min())
+    print("range:", lf1.range())
+    print("mean:", round(lf1.mean(), 4))
     print("mode: ", lf1.mode(), " modefreq:", lf1.modefreq())
     print("number of occurrences of 2:", lf1.reps(2))
+    print("variance:", round(lf1.var(), 4), "variance:", round(lf1.std_dev(), 4))
+    print("median:", lf1.median())
 
 
 if __name__ == "__main__":
